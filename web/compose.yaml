@@ -1,0 +1,19 @@
+services:
+  runelite-web:
+    build:
+      context: ..
+      dockerfile: web/Dockerfile
+    image: runelite-web:local
+    ports:
+      - "127.0.0.1:6080:6080"
+    environment:
+      SCREEN_WIDTH: "1280"
+      SCREEN_HEIGHT: "800"
+      RUNELITE_ARGS: "--safe-mode --noupdate"
+      VNC_PASSWORD: "${VNC_PASSWORD:-}"
+    volumes:
+      - runelite-home:/home/runelite/.runelite
+    restart: unless-stopped
+
+volumes:
+  runelite-home:

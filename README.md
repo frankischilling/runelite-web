@@ -1,25 +1,41 @@
-![](https://runelite.net/img/logo.png)
-# runelite [![CI](https://github.com/runelite/runelite/workflows/CI/badge.svg)](https://github.com/runelite/runelite/actions?query=workflow%3ACI+branch%3Amaster) [![Discord](https://img.shields.io/discord/301497432909414422.svg)](https://discord.gg/ArdAhnN)
+# runelite-web
 
-RuneLite is a free, open source OldSchool RuneScape client.
+Run RuneLite in a browser by running the standard desktop client inside a
+container and streaming its X11 display through noVNC.
 
-If you have any questions, please join our IRC channel on [irc.rizon.net #runelite](http://qchat.rizon.net/?channels=runelite&uio=d4) or alternatively our [Discord](https://runelite.net/discord) server.
+![RuneLite Web demo](demo.png)
+
+`runelite-web` is not a browser-native OSRS client rewrite. It keeps the normal
+RuneLite client, plugin system, cache behavior, and official-world networking
+intact, while the browser handles the display plus keyboard and mouse input.
+
+## Run
+
+From the repository root:
+
+```sh
+bash web/run.sh
+```
+
+Then open:
+
+```text
+http://127.0.0.1:6080/
+```
+
+The web endpoint binds to localhost by default. Keep it that way unless the
+instance is behind an authenticated TLS reverse proxy.
+
+For Jagex Account setup, environment variables, Docker Compose usage, and
+security notes, see [web/README.md](web/README.md).
 
 ## Project Layout
 
-- [cache](cache/src/main/java/net/runelite/cache) - Libraries used for reading/writing cache files, as well as the data in it
-- [runelite-api](runelite-api/src/main/java/net/runelite/api) - RuneLite API, interfaces for accessing the client
-- [runelite-client](runelite-client/src/main/java/net/runelite/client) - Game client with plugins
+- [web](web) - Docker, noVNC, startup scripts, and web runtime documentation
+- [cache](cache/src/main/java/net/runelite/cache) - RuneLite cache libraries
+- [runelite-api](runelite-api/src/main/java/net/runelite/api) - RuneLite API
+- [runelite-client](runelite-client/src/main/java/net/runelite/client) - RuneLite desktop client and plugins
 
-## Usage
+## License
 
-Open the project in your IDE as a Gradle project, and then run the RuneLite class in runelite-client.  
-For more information visit the [RuneLite Wiki](https://github.com/runelite/runelite/wiki).
-
-### License
-
-RuneLite is licensed under the BSD 2-clause license. See the license header in the respective file to be sure.
-
-## Contribute and Develop
-
-Please view our [Developer Guide](https://github.com/runelite/runelite/wiki/Developer-Guide) on the RuneLite Wiki.
+RuneLite is licensed under the BSD 2-clause license. See [LICENSE](LICENSE).
